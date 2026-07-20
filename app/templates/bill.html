@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Invoice</title>
+</head>
+
+<body>
+
+    <h1>Invoice</h1>
+
+    <h3>Customer</h3>
+
+    <p>Email : {{ customer_email }}</p>
+
+    <hr>
+
+    <table border="1" cellpadding="10">
+
+        <tr>
+            <th>Product</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Tax</th>
+            <th>Total</th>
+        </tr>
+
+        {% for item in bill["items"] %}
+
+        <tr>
+            <td>{{ item.product_name }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.unit_price }}</td>
+            <td>{{ item.tax_percentage }}</td>
+            <td>{{ item.total_price }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <br>
+
+    <h3>Summary</h3>
+
+    <p>Subtotal : {{ bill["subtotal"] }}</p>
+
+    <p>Total Tax : {{ bill["tax"] }}</p>
+
+    <p>Grand Total : {{ bill["grand_total"] }}</p>
+
+    <p>Paid Amount : {{ paid_amount }}</p>
+
+    <p>Balance : {{ balance }}</p>
+
+    <h3>Balance Denominations</h3>
+
+    <table border="1" cellpadding="8">
+
+    <tr>
+        <th>Denomination</th>
+        <th>Count</th>
+    </tr>
+
+    {% for value, count in change.items() %}
+
+    <tr>
+        <td>{{ value }}</td>
+        <td>{{ count }}</td>
+    </tr>
+
+    {% endfor %}
+
+    </table>
+
+</body>
+
+</html>

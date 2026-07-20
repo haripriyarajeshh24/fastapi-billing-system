@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Billing System</title>
+</head>
+
+<body>
+
+    <h1>Billing System</h1>
+
+    <form action="/generate-bill" method="post">
+
+        <h3>Customer Details</h3>
+
+        <label>Email</label><br>
+
+        <input
+            type="email"
+            name="customer_email"
+            required>
+
+        <hr>
+
+        <h3>Purchased Products</h3>
+
+        <div id="product-container">
+
+            <div class="product-row">
+
+                <label>Product ID</label>
+
+                <input
+                    type="text"
+                    name="product_id"
+                    required>
+
+                <label>Quantity</label>
+
+                <input
+                    type="number"
+                    name="quantity"
+                    min="1"
+                    required>
+
+            </div>
+
+        </div>
+
+        <br>
+
+        <button type="button" id="add-product">
+            + Add New
+        </button>
+
+        <hr>
+
+        <h3>Denominations</h3>
+
+        <table>
+
+            <tr>
+                <td>500</td>
+                <td><input type="number" name="d500" value="0"></td>
+            </tr>
+
+            <tr>
+                <td>200</td>
+                <td><input type="number" name="d200" value="0"></td>
+            </tr>
+
+            <tr>
+                <td>100</td>
+                <td><input type="number" name="d100" value="0"></td>
+            </tr>
+
+            <tr>
+                <td>50</td>
+                <td><input type="number" name="d50" value="0"></td>
+            </tr>
+
+            <tr>
+                <td>20</td>
+                <td><input type="number" name="d20" value="0"></td>
+            </tr>
+
+            <tr>
+                <td>10</td>
+                <td><input type="number" name="d10" value="0"></td>
+            </tr>
+
+            <tr>
+                <td>5</td>
+                <td><input type="number" name="d5" value="0"></td>
+            </tr>
+
+            <tr>
+                <td>2</td>
+                <td><input type="number" name="d2" value="0"></td>
+            </tr>
+
+            <tr>
+                <td>1</td>
+                <td><input type="number" name="d1" value="0"></td>
+            </tr>
+
+        </table>
+
+        <hr>
+
+        <h3>Payment</h3>
+
+        <label>Paid Amount</label><br>
+
+        <input
+            type="number"
+            name="paid_amount"
+            step="0.01"
+            required>
+
+        <br><br>
+
+        <button type="submit">
+            Generate Bill
+        </button>
+
+        <br><br>
+
+        <a href="/history">
+            <button type="button">
+                View Purchase History
+            </button>
+        </a>
+
+    </form>
+
+    <script src="/static/js/billing.js"></script>
+
+</body>
+
+</html>

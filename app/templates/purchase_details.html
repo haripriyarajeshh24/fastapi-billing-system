@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Purchase Details</title>
+</head>
+
+<body>
+
+<h1>Purchase Details</h1>
+
+<p><strong>Purchase ID:</strong> {{ purchase.id }}</p>
+
+<p><strong>Customer:</strong> {{ purchase.customer_email }}</p>
+
+<p><strong>Date:</strong> {{ purchase.created_at }}</p>
+
+<p><strong>Grand Total:</strong> ₹{{ purchase.grand_total }}</p>
+
+<p><strong>Paid:</strong> ₹{{ purchase.paid_amount }}</p>
+
+<p><strong>Balance:</strong> ₹{{ purchase.balance_amount }}</p>
+
+<hr>
+
+<h3>Purchased Items</h3>
+
+<table border="1" cellpadding="10">
+
+<tr>
+    <th>Product</th>
+    <th>Quantity</th>
+    <th>Unit Price</th>
+    <th>Tax %</th>
+    <th>Total</th>
+</tr>
+
+{% for item in items %}
+
+<tr>
+
+    <td>{{ item.product_name }}</td>
+
+    <td>{{ item.quantity }}</td>
+
+    <td>{{ item.unit_price }}</td>
+
+    <td>{{ item.tax_percentage }}</td>
+
+    <td>{{ item.total_price }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<a href="/history">Back to History</a>
+
+</body>
+
+</html>

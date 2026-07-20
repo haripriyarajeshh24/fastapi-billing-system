@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Purchase History</title>
+</head>
+
+<body>
+
+<h1>Purchase History</h1>
+
+<table border="1" cellpadding="10">
+
+<tr>
+    <th>ID</th>
+    <th>Customer</th>
+    <th>Date</th>
+    <th>Total</th>
+    <th>Action</th>
+</tr>
+
+{% for purchase in purchases %}
+
+<tr>
+
+    <td>{{ purchase.id }}</td>
+
+    <td>{{ purchase.customer_email }}</td>
+
+    <td>{{ purchase.created_at.strftime("%d-%m-%Y %I:%M %p") }}</td>
+    
+    <td>{{ purchase.grand_total }}</td>
+
+    <td>
+        <a href="/history/{{ purchase.id }}">
+            View
+        </a>
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<a href="/">Back to Billing</a>
+
+</body>
+
+</html>
